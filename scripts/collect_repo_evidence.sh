@@ -3,7 +3,7 @@ set -euo pipefail
 umask 077
 
 usage() {
-  printf '%s\n' 'Usage: collect_repo_evidence.sh --source PATH|OWNER/REPO|URL --output DIR [--ref REF] [--since DATE] [--until DATE] [--author IDENTITY]'
+  printf '%s\n' 'Usage: collect_repo_evidence.sh --source PATH|OWNER/REPO|URL --output DIR [--ref REF] [--since DATE] [--until DATE] [--author IDENTITY]...'
 }
 
 source_arg=''
@@ -11,7 +11,7 @@ output=''
 ref=''
 since=''
 until=''
-author=''
+authors=()
 is_remote=0
 while (($#)); do
   case "$1" in
@@ -20,7 +20,7 @@ while (($#)); do
     --ref) ref=${2-}; shift 2 ;;
     --since) since=${2-}; shift 2 ;;
     --until) until=${2-}; shift 2 ;;
-    --author) author=${2-}; shift 2 ;;
+    --author) authors+=("${2-}"); shift 2 ;;
     -h|--help) usage; exit 0 ;;
     *) printf 'Unknown argument: %s\n' "$1" >&2; usage >&2; exit 2 ;;
   esac
@@ -33,6 +33,10 @@ fi
 for dependency in git sed awk find sort head; do
   command -v "$dependency" >/dev/null || { printf 'Missing required dependency: %s\n' "$dependency" >&2; exit 3; }
 done
+
+escape_git_regex() {
+  printf '%s' "$1" | sed 's/[][\\.^$*+?(){}|]/\\&/g'
+}
 
 mkdir -p "$output"
 chmod 700 "$output"
@@ -66,9 +70,9 @@ fi
 log_args=(--no-merges --date=iso-strict --format='%H%x09%aN%x09%aE%x09%ad%x09%s')
 [[ -z "$since" ]] || log_args+=("--since=$since")
 [[ -z "$until" ]] || log_args+=("--until=$until")
-[[ -z "$author" ]] || log_args+=("--author=$author")
-git -C "$repo" log "${log_args[@]}" "$resolved" > "$output/history.tsv"
-git -C "$repo" shortlog -sne "$resolved" > "$output/contributors.tsv"
+for author in "${authors[@]}"; do log_args+=("--author=$(escape_git_regex "$author")"); done
+git -C "$repo" log "${log_args[@]}" "$resolved" | awk 'BEGIN {FS=OFS="\t"} {$3="[REDACTED]"; print}' > "$output/history.tsv"
+git -C "$repo" shortlog -sne "$resolved" | sed -E 's/[[:space:]]+<[^>]*>/ <[REDACTED]>/' > "$output/contributors.tsv"
 
 git -C "$repo" ls-tree -r -z --name-only "$resolved" | tr '\0' '\n' | awk '
   BEGIN { OFS="\t" }
@@ -94,14 +98,20 @@ git -C "$repo" ls-tree -r -z --name-only "$resolved" | tr '\0' '\n' | awk '
   printf 'since\t%s\n' "$since"
   printf 'until\t%s\n' "$until"
   printf 'git_user_name\t%s\n' "$(git -C "$repo" config user.name 2>/dev/null || true)"
-  printf 'git_user_email\t%s\n' "$(git -C "$repo" config user.email 2>/dev/null || true)"
+  if [[ -n "$(git -C "$repo" config user.email 2>/dev/null || true)" ]]; then
+    printf 'git_user_email\t[REDACTED]\n'
+  else
+    printf 'git_user_email\t\n'
+  fi
   printf 'tracked_paths\t%s\n' "$(wc -l < "$output/manifest.tsv" | tr -d ' ')"
   printf 'selected_commits\t%s\n' "$(wc -l < "$output/history.tsv" | tr -d ' ')"
 } > "$output/summary.md"
 
 : > "$output/ownership.tsv"
-if [[ -n "$author" ]]; then
-  git -C "$repo" log --format= --name-only --author="$author" "$resolved" -- |
+if ((${#authors[@]})); then
+  author_args=()
+  for author in "${authors[@]}"; do author_args+=("--author=$(escape_git_regex "$author")"); done
+  git -C "$repo" log --format= --name-only "${author_args[@]}" "$resolved" -- |
     sed '/^$/d' |
     awk '
       /(^|\/)(node_modules|vendor|third_party|third-party|external|dist|build|target|coverage|\.next|\.git)(\/|$)/ { next }

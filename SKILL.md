@@ -23,10 +23,10 @@ Read all three before analysis:
 4. Create a private temporary parent directory, choose a nonexistent or empty child path for evidence, and run:
 
    ```bash
-   bash scripts/collect_repo_evidence.sh --source <source> --output <private-temp-dir> [--ref <ref>] [--since <date>] [--until <date>] [--author <identity>]
+   bash scripts/collect_repo_evidence.sh --source <source> --output <private-temp-dir> [--ref <ref>] [--since <date>] [--until <date>] [--author <identity>]...
    ```
 
-   Read `summary.md`, `manifest.tsv`, `history.tsv`, `contributors.tsv`, `ownership.tsv`, and optional `github.json`. The collector inventories paths and metadata; selectively read only high-value source files afterward. Remove the temporary directory when the task ends.
+   Repeat `--author` for each confirmed name, email, or login alias. Read `summary.md`, `manifest.tsv`, `history.tsv`, `contributors.tsv`, `ownership.tsv`, and optional `github.json`. The collector inventories paths and metadata; selectively read only high-value source files afterward. Remove the temporary directory when the task ends.
 5. Build a low-cost project profile first. Then inspect high-value modules with `rg`, `git log`, `git show`, `git blame`, `git diff`, and read-only `gh api`/`gh pr view`/`gh issue view`/`gh release view`/`gh run view`; never use commands that comment, review, rerun, cancel, dispatch, edit, create, merge, close, or delete. Ignore dependencies, generated code, build products, binaries, secrets, and unrelated user files. Do not infer importance from line counts.
 6. Separate four layers: project facts; personal contribution and evidence; role/JD relevance; resume wording. Grade every candidate A/B/C/D before drafting. Never promote B or C to fact without confirmation; omit D.
 7. If a JD is provided, extract responsibilities, core technologies, bonus items, and business terms, then re-rank supported highlights. If no role is provided, produce a general technical version and recommend three directions with evidence-based reasons.
