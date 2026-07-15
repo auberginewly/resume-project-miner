@@ -1,6 +1,6 @@
 ---
 name: resume-project-miner
-description: Use when mining a local or GitHub Git repository for evidence-backed Chinese resume project bullets, role or JD adaptation, STAR evidence, interview preparation, project comparison, contribution attribution, or authenticity auditing.
+description: Use when mining a local or GitHub Git repository for evidence-backed Chinese resume project bullets, project background or responsibility summaries, role or JD adaptation, STAR evidence, interview preparation, project comparison, contribution attribution, or authenticity auditing.
 ---
 
 # Resume Project Miner
@@ -27,11 +27,12 @@ Read all three before analysis:
    ```
 
    Repeat `--author` for each confirmed name, email, or login alias. Read `summary.md`, `manifest.tsv`, `history.tsv`, `contributors.tsv`, `ownership.tsv`, and optional `github.json`. The collector inventories paths and metadata; selectively read only high-value source files afterward. Remove the temporary directory when the task ends.
-5. Build a low-cost project profile first. Then inspect high-value modules with `rg`, `git log`, `git show`, `git blame`, `git diff`, and read-only `gh api`/`gh pr view`/`gh issue view`/`gh release view`/`gh run view`; never use commands that comment, review, rerun, cancel, dispatch, edit, create, merge, close, or delete. Ignore dependencies, generated code, build products, binaries, secrets, and unrelated user files. Do not infer importance from line counts.
-6. Separate four layers: project facts; personal contribution and evidence; role/JD relevance; resume wording. Grade every candidate A/B/C/D before drafting. Never promote B or C to fact without confirmation; omit D.
-7. If a JD is provided, extract responsibilities, core technologies, bonus items, and business terms, then re-rank supported highlights. If no role is provided, produce a general technical version and recommend three directions with evidence-based reasons.
-8. Ask at most one consolidated follow-up round after scanning, only for material gaps. For each question, state why it matters, how to find the answer, and the conservative wording used if unanswered.
-9. Produce sections A-G exactly as defined in `references/resume_writing_rules.md`. Redact private implementation details and personal emails; cite private evidence by safe path/commit/PR identifiers without reproducing source.
+5. Build a low-cost project profile, core technology stack, and product capability map before ranking technical highlights. Select only technologies that explain the architecture, primary runtime, core data or communication path, or the user's strongest implementation boundary; do not turn manifests into dependency lists. Inventory the current user-visible journey across core task, creation/output modes, history or saved state, configuration and onboarding, platform integration, and delivery or update surfaces. Mark each capability `current`, `removed`, `UI-only`, `dependency-only`, or `unverified`; only `current` capabilities may define the product today. Derive the positioning value from the complete journey and the alternative it improves, not from the hardest module alone.
+6. Inspect high-value modules with `rg`, `git log`, `git show`, `git blame`, `git diff`, and read-only `gh api`/`gh pr view`/`gh issue view`/`gh release view`/`gh run view`; never use commands that comment, review, rerun, cancel, dispatch, edit, create, merge, close, or delete. Ignore dependencies, generated code, build products, binaries, secrets, and unrelated user files. Do not infer importance from line counts.
+7. Separate five layers: product positioning and capability map; project facts; personal contribution and evidence; role/JD relevance; resume wording. Grade every candidate A/B/C/D before drafting. Never promote B or C to fact without confirmation; omit D.
+8. If a JD is provided, extract responsibilities, core technologies, bonus items, and business terms, then re-rank supported highlights. If no role is provided, produce a general technical version and recommend three directions with evidence-based reasons.
+9. Ask at most one consolidated follow-up round after scanning. Include a compact presentation choice when useful: whether the final resume entry should add separate `项目背景` and/or `个人负责` blocks. Recommend which blocks earn their space from the evidence and target role; do not ask when the user already specified the structure or the entry is too small to benefit. For factual gaps, state why each answer matters, how to find it, and the conservative wording used if unanswered.
+10. Produce sections A-G exactly as defined in `references/resume_writing_rules.md`. Redact private implementation details and personal emails; cite private evidence by safe path/commit/PR identifiers without reproducing source.
 
 ## Non-negotiable boundaries
 

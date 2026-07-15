@@ -11,6 +11,12 @@
 
 README text alone cannot exceed B. A dependency declaration proves adoption, not independent implementation. Code volume is never evidence of difficulty, ownership, or value.
 
+Project background may combine A-grade repository facts with B-grade README/product positioning only when clearly separated from personal contribution. Personal responsibility requires attributable A-grade evidence; user confirmation may narrow or clarify the boundary but cannot override conflicting repository history.
+
+Treat product capability as a temporal claim. A current source path plus reachable wiring, test, command registration, route, or configuration can prove a capability is current. Historical commits alone prove only that it once existed. A removed feature, mock UI, dormant dependency, unregistered handler, or disconnected screen must not appear in current positioning; record it as removed, UI-only, dependency-only, or unverified.
+
+A manifest proves that a technology is present, not that it belongs in the resume stack. Include it only when current source and attributable work show that it materially shapes the architecture, core workflow, storage, rendering, native boundary, or network protocol. Exclude transitive dependencies, UI primitives, icon libraries, styling helpers, build/lint/format tools, test utilities, one-off plugins, and narrow implementation details unless the target role makes that detail central.
+
 ## Contribution labels
 
 | Label | Required evidence |
